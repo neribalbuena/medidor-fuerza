@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Enloquecedor</title>
+
+    <style>
+        /* ===== Reset básico ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ===== Body ===== */
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ===== Fondo animado con pelotitas ===== */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle, rgba(255,255,255,0.06) 10%, transparent 10.1%);
+            background-size: 80px 80px;
+            animation: moveBg 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes moveBg {
+            0% { transform: translate(0,0); }
+            100% { transform: translate(-200px, -200px); }
+        }
+
+        /* ===== Título ===== */
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 40px;
+            color: #ffeb3b;
+            text-shadow: 0 0 10px #ffeb3b, 0 0 20px #ff5722, 0 0 30px #ff3b3b;
+            animation: flicker 2s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.8; text-shadow: 0 0 5px #ffeb3b; }
+            50% { opacity: 1; text-shadow: 0 0 15px #ff5722, 0 0 30px #ffeb3b; }
+            100% { opacity: 0.9; text-shadow: 0 0 10px #ff3b3b; }
+        }
+
+        /* ===== Contenedor de login ===== */
+        .login-container {
+            background: rgba(0,0,0,0.35);
+            backdrop-filter: blur(8px);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            max-width: 400px;
+            width: 90%;
+            animation: slideUp 1s ease forwards;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* ===== Input estilizado ===== */
+        #usernameInput {
+            width: 100%;
+            padding: 18px 20px;
+            border-radius: 50px;
+            border: 2px solid #ffeb3b;
+            outline: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            background: linear-gradient(145deg, #1e1e1e, #2c2c2c);
+            color: #fff;
+            box-shadow: 0 0 15px #ffeb3b inset, 0 5px 25px rgba(0,0,0,0.4);
+            transition: all 0.3s ease;
+        }
+
+        #usernameInput::placeholder {
+            color: #ffc107;
+            font-style: italic;
+        }
+
+        #usernameInput:focus {
+            border-color: #ff3b3b;
+            box-shadow: 0 0 25px #ff3b3b inset, 0 8px 30px rgba(255,59,59,0.5);
+            background: linear-gradient(145deg, #2c2c2c, #1e1e1e);
+            transform: scale(1.02);
+        }
+
+        /* ===== Botones ===== */
+        button {
+            padding: 16px 30px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            background: linear-gradient(90deg, #ffeb3b, #ff5722);
+            color: #000;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.5), 0 0 15px #ffeb3b inset;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05) rotate(-1deg);
+            box-shadow: 0 8px 35px rgba(0,0,0,0.6), 0 0 25px #ff5722 inset;
+            background: linear-gradient(90deg, #ff5722, #ffeb3b);
+        }
+
+        /* ===== Tabla de clasificación mini dentro del login ===== */
+        .login-leaderboard {
+            width: 100%;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 15px;
+            color: #fff;
+            max-height: 180px;
+            overflow-y: auto;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        .login-leaderboard table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        .login-leaderboard th, .login-leaderboard td {
+            padding: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .login-leaderboard th {
+            background: linear-gradient(90deg, #ffeb3b, #ff5722);
+            color: #000;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .login-leaderboard tr:hover { background: rgba(255,235,59,0.2); }
+
+        /* ===== Animaciones extra para enloquecer ===== */
+        #usernameInput {
+            animation: pulseInput 3s infinite alternate;
+        }
+
+        @keyframes pulseInput {
+            0% { box-shadow: 0 0 15px #ffeb3b inset, 0 5px 25px rgba(0,0,0,0.4); }
+            50% { box-shadow: 0 0 25px #ff5722 inset, 0 5px 25px rgba(0,0,0,0.6); }
+      
+        }
+
+        /* ===== Efectos de glow adicionales ===== */
+        button, #usernameInput {
+            text-shadow: 0 0 5px #fff, 0 0 10px #ffeb3b, 0 0 15px #ff3b3b;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 500px) {
+            .login-container { padding: 30px; }
+            #usernameInput { font-size: 1rem; padding: 14px 18px; }
+            button { font-size: 1rem; padding: 14px 20px; }
+        }
+    </style>
+</head>
+
+<body>
+    <h2>¡Bienvenido al Juego!</h2>
+    <div class="login-container">
+        <input type="text" id="usernameInput" placeholder="Nombre de jugador" autocomplete="off">
+        <button id="loginBtn">Ingresar</button>
+        <div class="login-leaderboard">
+            <h4>Tabla de Clasificación</h4>
+            <table id="leaderboardTable">
+                <thead>
+                    <tr><th>Jugador</th><th>Puntaje</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <button id="clearLeaderboardLogin" class="btn-red">Eliminar clasificación</button>
+    </div>
+
+    <script>
+        const leaderboardKey = "game_leaderboard";
+
+        function loadLeaderboard() {
+            const tbody = document.querySelector("#leaderboardTable tbody");
+            tbody.innerHTML = "";
+            let leaderboard = JSON.parse(localStorage.getItem(leaderboardKey)) || [];
+            leaderboard.sort((a,b)=>b.score-a.score);
+            leaderboard.forEach(({name, score})=>{
+                const tr = document.createElement("tr");
+                tr.innerHTML = `<td>${name}</td><td>${score.toFixed(2)}</td>`;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function clearLeaderboard() {
+            if(confirm("¿Seguro que quieres eliminar toda la clasificación?")) {
+                localStorage.removeItem(leaderboardKey);
+                loadLeaderboard();
+            }
+        }
+
+        document.getElementById("clearLeaderboardLogin").onclick = clearLeaderboard;
+
+        document.getElementById("loginBtn").onclick = ()=>{
+            const username = document.getElementById("usernameInput").value.trim();
+            if(!username){ alert("Ingresa un nombre de jugador válido."); return; }
+            localStorage.setItem("currentUser", username);
+            window.location.href = "gg.html";
+        };
+
+        loadLeaderboard();
+    </script>
+</body>
+</html>
